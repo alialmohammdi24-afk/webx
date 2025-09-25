@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebX — الموقع </title>
+    <style>
+        :root {
+            --bg: #0f1226;
+            --bg-alt: #121534;
+            --card: #1b1f4b;
+            --text: #e7e9ff;
+            --muted: #aeb3d9;
+            --primary: #7b5cff;
+            --accent: #00e0ff;
+            --ok: #29cc97;
+            --warn: #ffb020;
+            --danger: #ff5c93;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Tahoma", system-ui, sans-serif;
+            background: linear-gradient(180deg, var(--bg), var(--bg-alt));
+            color: var(--text);
+            min-height: 100dvh;
+        }
+
+        /* Topbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(18, 21, 52, .8);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold
+        }
+
+        .brand img {
+            width: 28px;
+            height: 28px
+        }
+
+        .nav {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .nav a {
+            color: var(--text);
+            text-decoration: none;
+            opacity: .9
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            color: var(--accent)
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            text-decoration: none;
+            color: var(--text);
+            transition: .25s transform, .25s box-shadow, .25s background;
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border: none;
+        }
+
+        .btn.ghost:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            color: var(--text);
+            border: 0;
+            font-size: 22px;
+        }
+
+        /* Layout */
+        .section {
+            padding: 56px 20px;
+            max-width: 1200px;
+            margin: auto
+        }
+
+        .section.alt {
+            background: rgba(255, 255, 255, .03);
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px
+        }
+
+        .grid.two {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .grid.three {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .cards .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .08)
+        }
+
+        .card.info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+        .card.info li {
+            padding: 6px 0
+        }
+
+        .hidden {
+            display: none
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 24px;
+            align-items: center;
+            padding: 32px 20px 16px;
+            max-width: 1200px;
+            margin: auto
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 4vw, 44px);
+            margin: 0 0 10px
+        }
+
+        .hero-content p {
+            color: var(--muted);
+            margin: 0 0 18px
+        }
+
+        .hero .cta .btn {
+            margin-inline-end: 8px
+        }
+
+        .hero-media img {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .08)
+        }
+
+        .hero-media figcaption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px
+        }
+
+        /* Table */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .table th,
+        .table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            text-align: start
+        }
+
+        .table th {
+            background: rgba(255, 255, 255, .04)
+        }
+
+        /* Forms */
+        .form {
+            display: grid;
+            gap: 14px
+        }
+
+        .form input,
+        .form textarea,
+        .shop-controls input,
+        .shop-controls select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            background: rgba(0, 0, 0, .2);
+            color: var(--text);
+        }
+
+        .form input:focus,
+        .form textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .msg {
+            min-height: 20px;
+            color: var(--warn)
+        }
+
+        .footer {
+            padding: 24px 20px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .map {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 12px
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px
+        }
+
+        .gallery-grid figure {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .08)
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            display: block
+        }
+
+        .gallery-grid figcaption {
+            padding: 10px;
+            color: var(--muted)
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .85);
+            display: none;
+            place-items: center;
+            z-index: 1000
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%
+        }
+
+        .lightbox.show {
+            display: grid
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            font-size: 28px;
+            background: none;
+            border: 0;
+            color: #fff;
+            cursor: pointer
+        }
+
+        /* Shop */
+        .shop-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px
+        }
+
+        .product {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .08);
+            padding: 14px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px
+        }
+
+        .price {
+            color: #fff;
+            font-weight: bold
+        }
+
+        .cart {
+            position: sticky;
+            top: 80px;
+            margin-top: 20px
+        }
+
+        /* Countdown */
+        .countdown {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, .06);
+            padding: 10px;
+            border-radius: 12px;
+            display: inline-block
+        }
+
+        .countdown #countdownTimer {
+            font-weight: bold;
+            margin-inline-start: 8px
+        }
+
+        /* Quote */
+        .quote {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-inline-start: 4px solid var(--accent);
+            background: rgba(255, 255, 255, .04);
+            border-radius: 10px
+        }
+
+        /* Animations */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: .7s ease
+        }
+
+        .inview {
+            opacity: 1 !important;
+            transform: none !important
+        }
+
+        a,
+        button {
+            transition: .25s
+        }
+
+        a:hover,
+        button:hover {
+            transform: translateY(-1px)
+        }
+
+        /* Responsive */
+        @media(max-width:992px) {
+            .grid.two {
+                grid-template-columns: 1fr
+            }
+
+            .grid.three {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .hero {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:640px) {
+            .nav {
+                display: none
+            }
+
+            .menu-toggle {
+                display: block
+            }
+
+            .grid.three {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="brand"><img src="D:\root_web\image\logo.png" alt="Logo"><span>WebX</span></div>
+        <nav class="nav">
+            <a class="active" href="#hero">الرئيسية</a>
+            <a href="#services">الخدمات</a>
+            <a href="#portfolio">الأعمال</a>
+            <a href="#shop">المتجر</a>
+            <a href="#gallery">المعرض</a>
+            <a href="#contact">تواصل</a>
+            <a class="btn" href="#auth">الدخول</a>
+        </nav>
+        <button class="menu-toggle">☰</button>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <article class="hero-content">
+                <h1 data-animate="fade-up">موقع webx</h1>
+                <p data-animate="fade-up" data-delay="100">مرحبا بك في موقع عبدالملك السلاط</p>
+                <div class="cta" data-animate="fade-up" data-delay="200">
+                    <a class="btn primary" href="#auth">ابدأ الآن</a>
+                    <a class="btn ghost" href="#features">استكشاف</a>
+                </div>
+            </article>
+            <figure class="hero-media" data-animate="fade-in">
+                <img src="D:\Abdul\Pictures\OIP.webp" alt="Hero Image">
+                <figcaption> منتجاتنا</figcaption>
+            </figure>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section">
+            <h1 data-animate="fade-up">خدماتنا</h1>
+            <div class="grid three cards">
+                <article class="card" data-animate="fade-up">
+                    <h3>تصميم مواقع</h3>
+                    <p>تصميم واجهات عصرية متجاوبة.</p>
+                </article>
+                <article class="card" data-animate="fade-up" data-delay="100">
+                    <h3>تطوير تطبيقات</h3>
+                    <p>برمجة تطبيقات ويب تفاعلية.</p>
+                </article>
+                <article class="card" data-animate="fade-up" data-delay="200">
+                    <h3>تحسين الأداء</h3>
+                    <p>تسريع المواقع وتحسين تجربة المستخدم.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="section">
+            <h1 data-animate="fade-up">أعمالنا</h1>
+            <div class="grid three cards">
+                <figure class="card lightbox-item" data-animate="fade-up">
+                    <img src="D:\root_web\image\hero.jpg" alt="مشروع 1">
+                    <figcaption>مشروع 1</figcaption>
+                </figure>
+                <figure class="card lightbox-item" data-animate="fade-up" data-delay="100">
+                    <img src="" D:\root_web\image\hero.jpg" alt="مشروع 2">
+                    <figcaption>مشروع 2</figcaption>
+                </figure>
+                <figure class="card lightbox-item" data-animate="fade-up" data-delay="200">
+                    <img src="https://via.placeholder.com/300x200" alt="مشروع 3">
+                    <figcaption>مشروع 3</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="section">
+            <h1 data-animate="fade-up">المعرض</h1>
+            <div class="gallery-grid">
+                <figure class="lightbox-item"><img src="https://via.placeholder.com/300x200" alt="صورة 1">
+                    <figcaption>وصف 1</figcaption>
+                </figure>
+                <figure class="lightbox-item"><img src="https://via.placeholder.com/300x200" alt="صورة 2">
+                    <figcaption>وصف 2</figcaption>
+                </figure>
+                <figure class="lightbox-item"><img src="https://via.placeholder.com/300x200" alt="صورة 3">
+                    <figcaption>وصف 3</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Shop -->
+        <section id="shop" class="section">
+            <h1 data-animate="fade-up">المتجر</h1>
+            <div class="shop-controls" data-animate="fade-up">
+                <input id="searchInput" type="search" placeholder="ابحث عن منتج...">
+                <select id="categoryFilter">
+                    <option value="all">كل الفئات</option>
+                    <option value="ui">تصميم</option>
+                    <option value="dev">تطوير</option>
+                    <option value="tools">أدوات</option>
+                </select>
+            </div>
+            <div class="grid three cards" id="productList"></div>
+            <aside class="cart card" id="cart">
+                <h3>عربة التسوق</h3>
+                <ul id="cartItems"></ul>
+                <p><strong>الإجمالي:</strong> <span id="cartTotal">0</span> $</p>
+            </aside>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <h1 data-animate="fade-up">تواصل معنا</h1>
+            <div class="grid two">
+                <form id="contactForm" class="form" novalidate>
+                    <label>الاسم<input type="text" name="name" required></label>
+                    <label>البريد الإلكتروني<input type="email" name="email" required></label>
+                    <label>الرسالة<textarea name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="btn primary">إرسال</button>
+                    <p id="formMsg" class="msg"></p>
+                </form>
+                <article>
+                    <h3>موقعنا</h3>
+                    <iframe class="map" src="https://www.google.com/maps?q=Sanaa%20Yemen&output=embed" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" aria-label="خريطة"></iframe>
+                    <p>العنوان: ملاحظة: اكتب عنوانك هنا.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Auth -->
+        <section id="auth" class="section">
+            <h1 data-animate="fade-up">تسجيل الدخول / إنشاء حساب</h1>
+            <div class="tabs">
+                <button class="tab active" data-tab="login">تسجيل الدخول</button>
+                <button class="tab" data-tab="signup">إنشاء حساب</button>
+            </div>
+            <div class="tab-panels">
+                <div id="loginForm" class="tab-panel active form">
+                    <label>البريد الإلكتروني<input type="email" name="email" required></label>
+                    <label>كلمة المرور<input type="password" name="password" required></label>
+                    <button class="btn primary">تسجيل الدخول</button>
+                    <p id="loginMsg" class="msg"></p>
+                </div>
+                <div id="signupForm" class="tab-panel form">
+                    <label>الاسم<input type="text" name="name" required></label>
+                    <label>البريد الإلكتروني<input type="email" name="email" required></label>
+                    <label>كلمة المرور<input type="password" name="password" required></label>
+                    <button class="btn primary">إنشاء حساب</button>
+                    <p id="signupMsg" class="msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox" aria-hidden="true">
+            <button class="lightbox-close" aria-label="إغلاق">×</button>
+            <img src="" alt="عرض مكبر">
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <small>© 2025 WebX</small>
+        </footer>
+
+        <script>
+            // mobile menu
+            const menuBtn = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('.nav');
+            if (menuBtn && nav) { menuBtn.addEventListener('click', () => { nav.style.display = (nav.style.display === 'flex') ? 'none' : 'flex'; }); }
+
+            // in-view animations
+            const animated = document.querySelectorAll('[data-animate]');
+            const reveal = () => {
+                const vh = window.innerHeight;
+                animated.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const delay = Number(el.dataset.delay || 0);
+                    if (rect.top < vh - 60) setTimeout(() => el.classList.add('inview'), delay);
+                });
+            };
+            window.addEventListener('scroll', reveal);
+            window.addEventListener('load', reveal);
+
+            // Lightbox
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox) {
+                const lightboxImg = lightbox.querySelector('img');
+                document.querySelectorAll('.lightbox-item img').forEach(img => {
+                    img.addEventListener('click', () => { lightboxImg.src = img.src; lightbox.classList.add('show'); lightbox.setAttribute('aria-hidden', 'false'); });
+                });
+                lightbox.querySelector('.lightbox-close').addEventListener('click', () => { lightbox.classList.remove('show'); lightbox.setAttribute('aria-hidden', 'true'); });
+                lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('show'); });
+            }
+
+            // Shop products
+            const productList = document.getElementById('productList');
+            if (productList) {
+                const products = [
+                    { id: 1, title: 'قالب واجهات UI', price: 15, cat: 'ui', img: 'https://via.placeholder.com/300x200' },
+                    { id: 2, title: 'باقة أيقونات SVG', price: 9, cat: 'tools', img: 'https://via.placeholder.com/300x200' },
+                    { id: 3, title: 'مكتبة JS صغيرة', price: 12, cat: 'dev', img: 'https://via.placeholder.com/300x200' },
+                    { id: 4, title: 'نظام مكوّنات CSS', price: 19, cat: 'ui', img: 'https://via.placeholder.com/300x200' },
+                    { id: 5, title: 'سكربت تفاعلي', price: 14, cat: 'dev', img: 'https://via.placeholder.com/300x200' },
+                    { id: 6, title: 'أدوات إنتاجية', price: 11, cat: 'tools', img: 'https://via.placeholder.com/300x200' },
+                ];
+                let view = [...products];
+                const render = () => {
+                    productList.innerHTML = view.map(p => `
+        <article class="product">
+            <img src="${p.img}" alt="${p.title}">
+            <h3>${p.title}</h3>
+            <p class="price">$${p.price}</p>
+            <button class="btn primary" data-add="${p.id}">أضف للسلة</button>
+        </article>
+        `).join('');
+                    document.querySelectorAll('[data-add]').forEach(btn => { btn.onclick = () => addToCart(Number(btn.dataset.add)); });
+                };
+                const searchInput = document.getElementById('searchInput');
+                const categoryFilter = document.getElementById('categoryFilter');
+                const applyFilters = () => {
+                    const q = (searchInput?.value || '').toLowerCase();
+                    const cat = categoryFilter?.value || 'all';
+                    view = products.filter(p => { const byCat = cat === 'all' || p.cat === cat; const byQ = p.title.toLowerCase().includes(q); return byCat && byQ; });
+                    render();
+                };
+                searchInput?.addEventListener('input', applyFilters);
+                categoryFilter?.addEventListener('change', applyFilters);
+                const cartItems = document.getElementById('cartItems');
+                const cartTotal = document.getElementById('cartTotal');
+                const cart = [];
+                const addToCart = id => { const item = products.find(p => p.id === id); cart.push(item); updateCart(); }
+                const updateCart = () => {
+                    cartItems.innerHTML = cart.map((c, i) => `<li>${c.title} - $${c.price} <button data-rm="${i}" class="btn ghost">إزالة</button></li>`).join('');
+                    cartTotal.textContent = cart.reduce((s, c) => s + c.price, 0);
+                    cartItems.querySelectorAll('[data-rm]').forEach(btn => { btn.onclick = () => { cart.splice(Number(btn.dataset.rm), 1); updateCart(); }; });
+                };
+                applyFilters();
+            }
+        </script>
+
+</body>
+
+</html>
